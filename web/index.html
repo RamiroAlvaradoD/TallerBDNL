@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel IoT · Taller 5</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><span class="eyebrow">TALLER 5 · CONEXIÓN IOT</span><h1>Panel de sensores</h1><p class="subtitle">Lecturas recibidas desde el ESP32 cada 10 segundos</p></div>
+      <div id="connection" class="connection waiting"><span class="dot"></span><span>Conectando…</span></div>
+    </header>
+
+    <section class="toolbar" aria-label="Filtros">
+      <label for="device">Dispositivo</label>
+      <input id="device" type="text" placeholder="Todos los dispositivos" autocomplete="off">
+      <button id="apply" type="button">Aplicar filtro</button>
+      <span id="updated" class="updated">Sin lecturas</span>
+    </section>
+
+    <div id="message" class="message" role="status">Cargando datos…</div>
+
+    <section class="metrics" aria-label="Lectura actual">
+      <article class="metric"><span>Temperatura</span><strong id="temperature">—</strong><small>Grados Celsius (°C)</small></article>
+      <article class="metric"><span>Humedad</span><strong id="humidity">—</strong><small>Valor reportado por el sensor</small></article>
+      <article class="metric"><span>Nivel de agua</span><strong id="water">—</strong><div class="water-track"><div id="water-fill"></div></div></article>
+      <article class="metric"><span>Dispositivo activo</span><strong id="active-device" class="device-value">—</strong><small id="reading-time">Sin registro</small></article>
+    </section>
+
+    <section class="lower">
+      <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">TENDENCIA</span><h2>Temperatura reciente (°C)</h2></div><span>Últimas 10 lecturas</span></div><svg id="chart" viewBox="0 0 620 220" role="img" aria-label="Gráfico de temperatura reciente en grados Celsius"></svg><div class="chart-foot"><span>Más antiguo</span><span>Más reciente</span></div></article>
+      <article class="panel"><div class="panel-head"><div><span class="eyebrow">ESTADO</span><h2>Indicadores</h2></div></div><div id="water-alert" class="alert neutral">Esperando nivel de agua</div><div id="temp-alert" class="alert neutral">Umbral de temperatura no configurado</div><label class="threshold-label" for="threshold">Alerta sobre temperatura (°C)</label><div class="threshold-row"><input id="threshold" type="number" step="0.01" placeholder="Umbral en °C"><button id="set-threshold" type="button">Guardar</button></div><p class="hint">El umbral se guarda solo en este navegador.</p></article>
+    </section>
+
+    <section class="panel history"><div class="panel-head"><div><span class="eyebrow">HISTÓRICO</span><h2>Últimas lecturas</h2></div><span id="count">0 registros</span></div><div class="table-wrap"><table><thead><tr><th>Fecha y hora</th><th>Dispositivo</th><th>Temperatura (°C)</th><th>Humedad</th><th>Agua</th></tr></thead><tbody id="history"><tr><td colspan="5">Esperando datos…</td></tr></tbody></table></div></section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

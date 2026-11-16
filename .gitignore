@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+dump.rdb
+scripts/WhatsApp Image*.jpeg
